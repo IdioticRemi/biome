@@ -1,0 +1,86 @@
+---
+source: crates/biome_cli/tests/snap_test.rs
+expression: redactor(content)
+---
+## `index.ts`
+
+```ts
+import { z} from "z"
+import { z, b , a} from "lodash"
+
+a ==b
+
+debugger
+
+let f;
+		let f;
+```
+
+## `main.ts`
+
+```ts
+import { z} from "z"
+import { z, b , a} from "lodash"
+
+a ==b
+
+debugger
+
+let f;
+		let f;
+```
+
+# Termination Message
+
+```block
+format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Some errors were emitted while running checks.
+  
+
+
+```
+
+# Emitted Messages
+
+```block
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Biome",
+          "semanticVersion": "0.0.0",
+          "informationUri": "https://biomejs.dev",
+          "rules": [
+            {
+              "id": "format",
+              "shortDescription": {
+                "text": "format"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "format",
+          "level": "error",
+          "message": {
+            "text": "Formatter would have printed the following content:"
+          }
+        },
+        {
+          "ruleId": "format",
+          "level": "error",
+          "message": {
+            "text": "Formatter would have printed the following content:"
+          }
+        }
+      ]
+    }
+  ]
+}
+```
